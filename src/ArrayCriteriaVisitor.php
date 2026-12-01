@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace PcComponentes\CriteriaArrayAdapter;
 
-use Pccomponentes\Criteria\Domain\Criteria\AndFilter;
 use Pccomponentes\Criteria\Domain\Criteria\Criteria;
 use Pccomponentes\Criteria\Domain\Criteria\Filter;
 use Pccomponentes\Criteria\Domain\Criteria\FilterOperator;
 use Pccomponentes\Criteria\Domain\Criteria\FilterVisitorInterface;
-use Pccomponentes\Criteria\Domain\Criteria\OrFilter;
+use Pccomponentes\Criteria\Domain\Criteria\Logic\AndFilter;
+use Pccomponentes\Criteria\Domain\Criteria\Logic\OrFilter;
 
 class ArrayCriteriaVisitor implements FilterVisitorInterface
 {
@@ -32,12 +32,25 @@ class ArrayCriteriaVisitor implements FilterVisitorInterface
 
     public function visitAnd(AndFilter $filter)
     {
-        return $this->intersect($filter->left()->accept($this), $filter->right()->accept($this));
+        $result = null;
+
+        foreach ($filter as $child) {
+            $matches = $child->accept($this);
+            $result = null === $result ? $matches : $this->intersect($result, $matches);
+        }
+
+        return $result ?? $this->dataSet;
     }
 
     public function visitOr(OrFilter $filter)
     {
-        return $filter->left()->accept($this) + $filter->right()->accept($this);
+        $result = [];
+
+        foreach ($filter as $child) {
+            $result += $child->accept($this);
+        }
+
+        return $result;
     }
 
     public function visitFilter(Filter $filter)

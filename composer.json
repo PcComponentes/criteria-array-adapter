@@ -4,8 +4,8 @@
   "type": "library",
   "license": "MIT",
   "require": {
-    "php": "^7.4 | ^8.0",
-    "pccomponentes/criteria": "^0 | ^1"
+    "php": "^8.4",
+    "pccomponentes/criteria": "^2.1.1"
   },
   "autoload": {
     "psr-4": {
@@ -19,8 +19,8 @@
   },
   "require-dev": {
     "phpunit/phpunit": "^9.2",
-    "fzaninotto/faker": "^1.9",
-    "pccomponentes/coding-standard": "^1.2"
+    "fakerphp/faker": "^1.24",
+    "pccomponentes/coding-standard": "^3.3.5"
   },
   "config": {
     "allow-plugins": {

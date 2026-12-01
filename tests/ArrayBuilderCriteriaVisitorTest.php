@@ -6,14 +6,14 @@ namespace PcComponentes\CriteriaArrayAdapter\Tests;
 use Pccomponentes\Criteria\Domain\Criteria\FilterArrayValue;
 use PcComponentes\CriteriaArrayAdapter\Tests\Mocks\MemoryArticleRepository;
 use PcComponentes\CriteriaArrayAdapter\Tests\Mocks\ArticleObjectMother;
-use Pccomponentes\Criteria\Domain\Criteria\AndFilter;
+use Pccomponentes\Criteria\Domain\Criteria\Logic\AndFilter;
 use Pccomponentes\Criteria\Domain\Criteria\Criteria;
 use Pccomponentes\Criteria\Domain\Criteria\Filter;
 use Pccomponentes\Criteria\Domain\Criteria\FilterField;
 use Pccomponentes\Criteria\Domain\Criteria\FilterOperator;
 use Pccomponentes\Criteria\Domain\Criteria\Filters;
 use Pccomponentes\Criteria\Domain\Criteria\FilterValue;
-use Pccomponentes\Criteria\Domain\Criteria\OrFilter;
+use Pccomponentes\Criteria\Domain\Criteria\Logic\OrFilter;
 use PcComponentes\Ddd\Domain\Model\ValueObject\Uuid;
 use PHPUnit\Framework\TestCase;
 
@@ -34,7 +34,7 @@ class ArrayBuilderCriteriaVisitorTest extends TestCase
         $this->repository->save($article);
 
         $criteria = new Criteria(
-            new Filters(
+            Filters::create(
                 new Filter(
                     FilterField::from('name'),
                     FilterOperator::from(FilterOperator::EQUAL),
@@ -56,7 +56,7 @@ class ArrayBuilderCriteriaVisitorTest extends TestCase
         $this->repository->save($article);
 
         $criteria = new Criteria(
-            new Filters(
+            Filters::create(
                 new Filter(
                     FilterField::from('name'),
                     FilterOperator::from(FilterOperator::EQUAL),
@@ -83,8 +83,8 @@ class ArrayBuilderCriteriaVisitorTest extends TestCase
         $this->repository->save($article);
 
         $criteria = new Criteria(
-            new Filters(
-                new OrFilter(
+            Filters::create(
+                OrFilter::create(
                     new Filter(
                         FilterField::from('name'),
                         FilterOperator::from(FilterOperator::EQUAL),
@@ -112,8 +112,8 @@ class ArrayBuilderCriteriaVisitorTest extends TestCase
         $this->repository->save($article);
 
         $criteria = new Criteria(
-            new Filters(
-                new AndFilter(
+            Filters::create(
+                AndFilter::create(
                     new Filter(
                         FilterField::from('name'),
                         FilterOperator::from(FilterOperator::EQUAL),
@@ -141,7 +141,7 @@ class ArrayBuilderCriteriaVisitorTest extends TestCase
         $this->repository->save($article);
 
         $criteria = new Criteria(
-            new Filters(
+            Filters::create(
                 new Filter(
                     FilterField::from('date'),
                     FilterOperator::from(FilterOperator::EQUAL),
@@ -163,7 +163,7 @@ class ArrayBuilderCriteriaVisitorTest extends TestCase
         $this->repository->save($article);
 
         $criteria = new Criteria(
-            new Filters(
+            Filters::create(
                 new Filter(
                     FilterField::from('stock'),
                     FilterOperator::from(FilterOperator::GT),
@@ -185,7 +185,7 @@ class ArrayBuilderCriteriaVisitorTest extends TestCase
         $this->repository->save($article);
 
         $criteria = new Criteria(
-            new Filters(
+            Filters::create(
                 new Filter(
                     FilterField::from('stock'),
                     FilterOperator::from(FilterOperator::LT),
@@ -207,7 +207,7 @@ class ArrayBuilderCriteriaVisitorTest extends TestCase
         $this->repository->save($article);
 
         $criteria = new Criteria(
-            new Filters(
+            Filters::create(
                 new Filter(
                     FilterField::from('name'),
                     FilterOperator::from(FilterOperator::CONTAINS),
@@ -229,7 +229,7 @@ class ArrayBuilderCriteriaVisitorTest extends TestCase
         $this->repository->save($article);
 
         $criteria = new Criteria(
-            new Filters(
+            Filters::create(
                 new Filter(
                     FilterField::from('id'),
                     FilterOperator::from(FilterOperator::EQUAL),
@@ -251,7 +251,7 @@ class ArrayBuilderCriteriaVisitorTest extends TestCase
         $this->repository->save($article);
 
         $criteria = new Criteria(
-            new Filters(
+            Filters::create(
                 new Filter(
                     FilterField::from('id'),
                     FilterOperator::from(FilterOperator::EQUAL),
@@ -273,7 +273,7 @@ class ArrayBuilderCriteriaVisitorTest extends TestCase
         $this->repository->save($article);
 
         $criteria = new Criteria(
-            new Filters(
+            Filters::create(
                 new Filter(
                     FilterField::from('non_existing_filter'),
                     FilterOperator::from(FilterOperator::EQUAL),
@@ -295,7 +295,7 @@ class ArrayBuilderCriteriaVisitorTest extends TestCase
         $this->repository->save($article);
 
         $criteria = new Criteria(
-            new Filters(
+            Filters::create(
                 new Filter(
                     FilterField::from('stock'),
                     FilterOperator::from(FilterOperator::NOT_EQUAL),
@@ -320,7 +320,7 @@ class ArrayBuilderCriteriaVisitorTest extends TestCase
         $this->repository->save($withNamePhone);
 
         $criteria = new Criteria(
-            new Filters(
+            Filters::create(
                 new Filter(
                     FilterField::from('name'),
                     FilterOperator::from(FilterOperator::IN),
@@ -345,7 +345,7 @@ class ArrayBuilderCriteriaVisitorTest extends TestCase
         $this->repository->save($withNamePhone);
 
         $criteria = new Criteria(
-            new Filters(
+            Filters::create(
                 new Filter(
                     FilterField::from('name'),
                     FilterOperator::from(FilterOperator::NOT_IN),
